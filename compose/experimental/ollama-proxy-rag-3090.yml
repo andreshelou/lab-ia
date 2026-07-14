@@ -1,0 +1,35 @@
+services:
+  ollama-proxy-rag-3090:
+    image: ollama-benchmark-proxy-rag:latest
+
+    ports:
+      - "8003:8000"
+
+    volumes:
+      - ../../data/sqlite:/data
+
+    environment:
+      DB_PATH: "/data/ollama_metrics.db"
+      GPU_LABEL: "3090-rag"
+      RAG_ENABLED: "true"
+      CHROMA_HOST: "chroma"
+      CHROMA_PORT: "8000"
+      CHROMA_COLLECTION: "${CHROMA_COLLECTION:-lab_benchmarks}"
+      OLLAMA_URL: "${OLLAMA_URL:-http://ollama-nvidia:11434}"
+
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+
+    working_dir: /app
+
+    networks:
+      - lab-ia
+
+networks:
+  lab-ia:
+    name: lab-ia

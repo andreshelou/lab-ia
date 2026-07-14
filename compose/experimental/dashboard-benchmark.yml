@@ -1,0 +1,29 @@
+services:
+  ollama-benchmark-dashboard:
+    image: ollama-benchmark-dashboard:latest
+
+    ports:
+      - "8010:8000"
+
+    volumes:
+      - ../../data/sqlite:/data:ro
+
+    environment:
+      DB_PATH: "/data/ollama_metrics.db"
+
+    command:
+      - uvicorn
+      - main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+
+    working_dir: /app
+
+    networks:
+      - lab-ia
+
+networks:
+  lab-ia:
+    name: lab-ia

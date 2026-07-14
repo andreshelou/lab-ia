@@ -1,0 +1,22 @@
+services:
+  chroma:
+    image: chromadb/chroma:latest
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ../data/chroma:/chroma/chroma
+
+    environment:
+      IS_PERSISTENT: "TRUE"
+      PERSIST_DIRECTORY: /chroma/chroma
+
+    restart: unless-stopped
+
+    networks:
+      - lab-ia
+
+networks:
+  lab-ia:
+    name: lab-ia

@@ -1,0 +1,35 @@
+services:
+  chroma:
+    image: chromadb/chroma:latest
+    ports:
+      - "8011:8000"
+    volumes:
+      - ../data/chroma:/chroma/chroma
+    environment:
+      IS_PERSISTENT: "TRUE"
+      PERSIST_DIRECTORY: /chroma/chroma
+    networks:
+      - lab-ia
+
+    restart: unless-stopped
+
+  rag-admin:
+    build:
+      context: ..
+      dockerfile: dockerfiles/rag-admin.Dockerfile
+    ports:
+      - "8081:8080"
+    environment:
+      CHROMA_HOST: chroma
+      CHROMA_PORT: "8000"
+      CHROMA_COLLECTION: ${CHROMA_COLLECTION:-lab_benchmarks}
+    depends_on:
+      - chroma
+    networks:
+      - lab-ia
+
+    restart: unless-stopped
+
+networks:
+  lab-ia:
+    name: lab-ia

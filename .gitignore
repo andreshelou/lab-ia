@@ -1,0 +1,27 @@
+# Local environment
+.env
+
+# Persistent local data
+data/
+
+# Models
+*.gguf
+*.safetensors
+*.bin
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

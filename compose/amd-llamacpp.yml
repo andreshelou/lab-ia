@@ -1,0 +1,44 @@
+services:
+  amd-llama-rx570:
+    build:
+      context: ..
+      dockerfile: dockerfiles/amd-llama-rx570.Dockerfile
+
+    image: lab-ia/amd-llama-rx570:latest
+
+    stdin_open: true
+    tty: true
+
+    devices:
+      - /dev/dri:/dev/dri
+
+    group_add:
+      - "44"
+      - "109"
+
+    environment:
+      GGML_VK_VISIBLE_DEVICES: "${GGML_VK_VISIBLE_DEVICES:-0}"
+
+    volumes:
+      - ../data/amd_models:/models
+      - /usr/share/vulkan:/usr/share/vulkan:ro
+      - /etc/vulkan:/etc/vulkan:ro
+
+    command: >
+      /llama.cpp/build/bin/llama-server
+      -m ${AMD_MODEL:-/models/qwen2.5-coder-3b-instruct-q4_k_m.gguf}
+      -ngl 99
+      --host 0.0.0.0
+      --port 8080
+
+    ports:
+      - "8085:8080"
+
+    networks:
+      - lab-ia
+
+    restart: unless-stopped
+
+networks:
+  lab-ia:
+    name: lab-ia

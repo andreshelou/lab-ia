@@ -1,0 +1,26 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+
+    ports:
+      - "3000:8080"
+
+    volumes:
+      - ../data/openwebui:/app/backend/data
+
+    environment:
+      OLLAMA_BASE_URL: "http://ollama-nvidia:11434"
+      WEBUI_SECRET_KEY: "${WEBUI_SECRET_KEY:-change-me}"
+
+    command:
+      - bash
+      - start.sh
+
+    working_dir: /app/backend
+
+    networks:
+      - lab-ia
+
+networks:
+  lab-ia:
+    name: lab-ia
